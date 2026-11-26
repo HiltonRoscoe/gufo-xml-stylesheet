@@ -1,0 +1,84 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. A reasoned spine does not import this module.
+# This module does not import XML, the IRI ontology, the URI ontology, or the spine.
+# It declares no domain class and no IRI class.
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "xml-stylesheet citation record"@en ;
+    rdfs:comment """
+        Edition strings for Associating Style Sheets with XML documents
+        Version 1.0 (Second Edition), 28 October 2010.
+        XML differs, so that ontology is not imported.
+        RFC 3987 is the same document as https://hiltonroscoe.com/ns/gufo/iri#.
+        The spine imports that ontology. This module does not, and it does not
+        declare an IRI class. modeledBy is omitted for RFC 3987 so the
+        bibliographic sentence is not compared with the modeled edition string.
+    """@en .
+
+xmlss:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML as cited by this recommendation"@en ;
+    cit:citedEdition "Extensible Markup Language, T. Bray, J. Paoli, C. Sperberg-McQueen, E. Maler, F. Yergeau. W3C, November 2008. (See http://www.w3.org/TR/xml/.)" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The bibliographic entry does not say Fifth Edition or 26 November 2008. The URL is the undated latest version. Not an import. Not a subclass. This module does not declare an element class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xmlss:citedIri a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "Internationalized Resource Identifiers (IRIs), M. Dürst, M. Suignard. IETF, January 2005. (See http://www.ietf.org/rfc/rfc3987.txt.)" ;
+    rdfs:comment "The bibliographic entry names RFC 3987, January 2005. https://hiltonroscoe.com/ns/gufo/iri# models that same RFC, January 2005. The spine imports it. uri:URI is a subclass of iri:IRI there. iri:IRI is not a subclass of uri:URI. This module does not import it and does not declare an IRI class."@en .
+
+xmlss:citedInfoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set"@en ;
+    cit:citedEdition "XML Information Set, J. Cowan, R. Tobin. W3C, February 2004. (See http://www.w3.org/TR/xml-infoset/.)" ;
+    rdfs:comment "February 2004 at the undated latest-version IRI. Not a queue edge of the spine. Citation only. Information items are not redeclared here."@en .
+
+xmlss:citedMediaQueries a markup:ReferencedPublication ;
+    rdfs:label "Media Queries"@en ;
+    cit:citedEdition "Media Queries, H. Lie, T. Çelik, D. Glazman, A. van Kesteren. W3C, April 2009. (See http://www.w3.org/TR/css3-mediaqueries/.)" ;
+    rdfs:comment "Citation only. The media_query_list grammar is recorded, not imported."@en .
+
+xmlss:citedRfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    cit:citedEdition "Hypertext Transfer Protocol — HTTP/1.1, R. Fielding and others. IETF, June 1999. (See http://www.ietf.org/rfc/rfc2616.txt.)" ;
+    rdfs:comment "Citation only. The media-type production is recorded."@en .
+
+xmlss:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "Key words for use in RFCs to Indicate Requirement Levels, S. Bradner. IETF, March 1997. (See http://www.ietf.org/rfc/rfc2119.txt.)" .
+
+xmlss:citedCharsets a markup:ReferencedPublication ;
+    rdfs:label "IANA character sets"@en ;
+    cit:citedEdition "Character Sets. IANA, May 2007. (See http://www.iana.org/assignments/character-sets.)" ;
+    rdfs:comment "Citation only. The preferred MIME name lookup is recorded."@en .
+
+xmlss:citedRfc2068 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2068"@en ;
+    cit:citedEdition "Hypertext Transfer Protocol — HTTP/1.1, R. Fielding and others. IETF, June 1997. (See http://www.ietf.org/rfc/rfc2068.txt.) Non-normative." ;
+    rdfs:comment "Non-normative citation of external links. Not an import."@en .
+
+xmlss:citedXslt a markup:ReferencedPublication ;
+    rdfs:label "XSLT 2.0"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 2.0, M. Kay. W3C, January 2007. (See http://www.w3.org/TR/xslt20/.) Non-normative." ;
+    rdfs:comment "Non-normative. The processing instruction is not an XSLT template. No template class is declared."@en .
+
+xmlss:citedFirstEdition a markup:ReferencedPublication ;
+    rdfs:label "Associating Style Sheets with XML documents, 29 June 1999"@en ;
+    cit:citedEdition "Associating Style Sheets with XML documents, W3C Recommendation 29 June 1999." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlss#> ;
+    rdfs:comment "The first edition. This ontology models the Second Edition of 28 October 2010. The strings differ. This module does not import the spine."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#> cit:modeledEdition "Associating Style Sheets with XML documents Version 1.0 (Second Edition), 28 October 2010" .
+
+xmlss:citedErrata a markup:Erratum ;
+    rdfs:label "errata of the first edition"@en ;
+    cit:citedEdition "Errata for Associating Style Sheets with XML documents, at http://www.w3.org/1999/06/REC-xml-stylesheet-19990629/errata." ;
+    markup:amends xmlss:citedFirstEdition ;
+    rdfs:comment "Errata of the first edition. The Second Edition incorporates them. They are not a second language. amends relates the erratum to the first edition, not one edition to the other."@en .

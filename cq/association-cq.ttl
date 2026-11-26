@@ -1,0 +1,202 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#association-cq> a owl:Ontology ;
+    dc:title "xml-stylesheet competency questions"@en ;
+    rdfs:comment "Positive entailments for the sample instructions and their IRI hrefs, and negatives that the instruction is not the style sheet, not the association, and not an IRI. An expected count of 0 is not used."@en .
+
+xmlss:cq-href-is-iri a cq:Question ;
+    cq:id "href-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        ASK {
+            xmlss:sampleInstruction a xmlss:StylesheetProcessingInstruction ;
+                xmlss:hasHref ?href .
+            ?href a iri:IRI .
+        }
+        """ .
+
+xmlss:cq-uri-href-is-iri a cq:Question ;
+    cq:id "uri-href-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK {
+            xmlss:hrefAscii a uri:URI , iri:IRI .
+            xmlss:sampleInstruction xmlss:hasHref xmlss:hrefAscii .
+        }
+        """ .
+
+xmlss:cq-beyond-ascii-href-is-iri a cq:Question ;
+    cq:id "beyond-ascii-href-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK {
+            xmlss:hrefBeyond a iri:IRI .
+            xmlss:altInstruction xmlss:hasHref xmlss:hrefBeyond .
+            FILTER NOT EXISTS { xmlss:hrefBeyond a uri:URI }
+        }
+        """ .
+
+xmlss:cq-association-mediates a cq:Question ;
+    cq:id "association-mediates-document-and-sheet" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            xmlss:sampleAssociation a xmlss:StylesheetAssociation ;
+                gufo:mediates xmlss:sampleDocument , xmlss:sampleSheet .
+            xmlss:sampleDocument a xmlss:ConformingDocument .
+            xmlss:sampleSheet a xmlss:StyleSheet .
+            xmlss:sampleInstruction xmlss:states xmlss:sampleAssociation .
+        }
+        """ .
+
+xmlss:cq-recommendation-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            xmlss:secondEdition a markup:Recommendation ;
+                markup:defines xmlss:xmlStylesheetLanguage .
+            xmlss:xmlStylesheetLanguage a markup:FormalLanguage .
+        }
+        """ .
+
+xmlss:cq-title-value a cq:Question ;
+    cq:id "title-uses-quality-value" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        ASK {
+            xmlss:altTitle a xmlss:InstructionTitle ;
+                xmlss:hasTitleText ?text .
+            xmlss:altInstruction xmlss:indicatesTitle xmlss:altTitle .
+        }
+        """ .
+
+xmlss:cq-processor-application a cq:Question ;
+    cq:id "processor-may-be-the-application" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        ASK {
+            xmlss:sampleProcessor a xmlss:XmlStylesheetProcessor , xmlss:ConsumingApplication .
+            xmlss:sampleReport a xmlss:PseudoAttributeReport .
+        }
+        """ .
+
+xmlss:cq-alignment a cq:Question ;
+    cq:id "xml-alignment" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            xmlss:ConformingDocument markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+            xmlss:StylesheetProcessingInstruction markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction> .
+        }
+        """ .
+
+xmlss:cq-instruction-not-sheet a cq:Question ;
+    cq:id "instruction-not-stylesheet" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlss:StylesheetProcessingInstruction ;
+    cq:right xmlss:StyleSheet .
+
+xmlss:cq-instruction-not-association a cq:Question ;
+    cq:id "instruction-not-association" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlss:StylesheetProcessingInstruction ;
+    cq:right xmlss:StylesheetAssociation .
+
+xmlss:cq-association-not-sheet a cq:Question ;
+    cq:id "association-not-stylesheet" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlss:StylesheetAssociation ;
+    cq:right xmlss:StyleSheet .
+
+xmlss:cq-association-not-document a cq:Question ;
+    cq:id "association-not-document" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlss:StylesheetAssociation ;
+    cq:right xmlss:ConformingDocument .
+
+xmlss:cq-instruction-not-iri a cq:Question ;
+    cq:id "instruction-not-iri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlss:StylesheetProcessingInstruction ;
+    cq:right iri:IRI .
+
+xmlss:cq-instruction-not-report a cq:Question ;
+    cq:id "instruction-not-report" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlss:StylesheetProcessingInstruction ;
+    cq:right xmlss:PseudoAttributeReport .
+
+xmlss:cq-instruction-is-not-the-sheet a cq:Question ;
+    cq:id "instruction-individual-is-not-the-sheet" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+        xmlss:forbiddenBoth a xmlss:StylesheetProcessingInstruction, xmlss:StyleSheet .
+        """ .
+
+xmlss:cq-instruction-is-not-the-association a cq:Question ;
+    cq:id "instruction-individual-is-not-the-association" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+        xmlss:forbiddenRelator a xmlss:StylesheetProcessingInstruction, xmlss:StylesheetAssociation .
+        """ .
+
+xmlss:cq-instruction-not-subclass-of-sheet a cq:Question ;
+    cq:id "instruction-not-subclass-of-stylesheet" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        xmlss:StylesheetProcessingInstruction rdfs:subClassOf xmlss:StyleSheet .
+        """ .

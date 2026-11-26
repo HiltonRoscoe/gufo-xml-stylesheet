@@ -1,0 +1,103 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#coverage> a owl:Ontology ;
+    dc:title "xml-stylesheet coverage registry"@en ;
+    rdfs:comment "One registry entry for each leaf in ontology/clauses.ttl. Not part of the reasoned ontology."@en .
+
+xmlss:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The introduction illustrates the processing instruction with examples and defines no class." .
+
+xmlss:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlss:XmlStylesheetLanguage , xmlss:ConformanceRule , xmlss:SoftwareModule ,
+        xmlss:XmlStylesheetProcessor , xmlss:ConsumingApplication , xmlss:ConformingDocument .
+
+xmlss:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlss:PseudoAttribute , xmlss:PseudoAttributeName , xmlss:PseudoAttributeParseError .
+
+xmlss:Coverage-3-value a cov:ClauseCoverage ;
+    cov:clauseNumber "3-value" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Replacing a character reference or a predefined entity reference, and removing the surrounding quotes, is a character procedure. OWL 2 DL does not state that replacement. A repeated name is xmlss:PseudoAttributeParseError." .
+
+xmlss:Coverage-1a a cov:ClauseCoverage ;
+    cov:clauseNumber "1a" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "OWL 2 DL does not state the character-level match of PseudoAtts. The pseudo-attribute that production describes is xmlss:PseudoAttribute." .
+
+xmlss:Coverage-prod-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "OWL 2 DL does not state the character-level match of PseudoAtt. The name and value the production describes are xmlss:hasName and the value procedure recorded on clause 3-value." .
+
+xmlss:Coverage-prod-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "OWL 2 DL does not state the character-level match of PseudoAttValue. The quote-delimited string is the input of the value procedure recorded on clause 3-value." .
+
+xmlss:Coverage-prod-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "OWL 2 DL does not state the character-level match of PredefEntityRef. The five predefined entity references are part of the value procedure recorded on clause 3-value." .
+
+xmlss:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlss:StylesheetProcessingInstruction , xmlss:StyleSheet ,
+        xmlss:StylesheetAssociation , xmlss:hasHref , xmlss:AlternateKeyword ,
+        xmlss:AlternativeStylesheetInstruction , xmlss:IgnoredProcessingInstruction ,
+        xmlss:PseudoAttributeReport , xmlss:InstructionTitle .
+
+xmlss:Coverage-prod-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlss:StylesheetProcessingInstruction .
+
+xmlss:Coverage-4-order a cov:ClauseCoverage ;
+    cov:clauseNumber "4-order" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "External link headers are ordered before xml-stylesheet associations. OWL 2 DL does not state that sequence. The association itself is xmlss:StylesheetAssociation." .
+
+xmlss:Coverage-4-subset a cov:ClauseCoverage ;
+    cov:clauseNumber "4-subset" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whether a processing instruction in an unread external subset or parameter entity appears in the document type declaration is the XML processor's behavior. OWL 2 DL does not state that read." .
+
+xmlss:Coverage-4-type a cov:ClauseCoverage ;
+    cov:clauseNumber "4-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media-type production is RFC 2616 section 3.7. No ontology of that RFC is imported. OWL 2 DL does not state the character-level match." .
+
+xmlss:Coverage-4-media a cov:ClauseCoverage ;
+    cov:clauseNumber "4-media" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media query list is the Media Queries recommendation of April 2009. OWL 2 DL does not state that grammar. The recommendation is a citation." .
+
+xmlss:Coverage-4-charset a cov:ClauseCoverage ;
+    cov:clauseNumber "4-charset" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The preferred MIME name is a lookup in the IANA charset registry of May 2007. OWL 2 DL does not state that registry." .
+
+xmlss:Coverage-4-title a cov:ClauseCoverage ;
+    cov:clauseNumber "4-title" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A non-empty title is a character constraint. OWL 2 DL states the presence of the title quality on an alternative instruction and does not state the emptiness test." .
+
+xmlss:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliographic entries are the citation individuals in ontology/citations.ttl. The appendix adds no construct." .
+
+xmlss:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix is non-normative. The tracked text is the Second Edition of 28 October 2010. The appendix records editorial history and defines no class." .

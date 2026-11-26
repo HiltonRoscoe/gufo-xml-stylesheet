@@ -1,0 +1,18 @@
+FILE references/REC-xml-stylesheet-20101028.html
+SECTIONS
+associating-style-sheets-with-xml-documents-1-0-second-edition		 Associating Style Sheets with XML documents 1.0 (Second Edition)
+w3c-recommendation-28-october-2010	associating-style-sheets-with-xml-documents-1-0-second-edition	 W3C Recommendation 28 October 2010
+abstract	associating-style-sheets-with-xml-documents-1-0-second-edition	 Abstract
+status-of-this-document	associating-style-sheets-with-xml-documents-1-0-second-edition	 Status of This Document
+table-of-contents	associating-style-sheets-with-xml-documents-1-0-second-edition	 Table of Contents
+appendices	table-of-contents	 Appendices
+1-introduction	associating-style-sheets-with-xml-documents-1-0-second-edition	 1  Introduction
+2-conformance-requirements	associating-style-sheets-with-xml-documents-1-0-second-edition	 2  Conformance requirements
+dt-application	associating-style-sheets-with-xml-documents-1-0-second-edition	 3 Pseudo-attributes
+dt-parsing-result	dt-application	 Productions for strings with pseudo-attributes
+dt-value	associating-style-sheets-with-xml-documents-1-0-second-edition	 4 The xml-stylesheet processing instruction
+dt-xml-stylesheet	dt-value	 Production for xml-stylesheet processing instruction
+PA-alternate	associating-style-sheets-with-xml-documents-1-0-second-edition	 A References
+xslt	associating-style-sheets-with-xml-documents-1-0-second-edition	 B Changes since the first edition
+PRODUCTIONS
+PROVISIONS

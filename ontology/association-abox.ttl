@@ -1,0 +1,104 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples. The href individuals are minted here. This module does not declare
+# an IRI class. It imports the spine, which imports https://hiltonroscoe.com/ns/gufo/iri#.
+# uri:URI is a subclass of iri:IRI in that ontology. iri:IRI is not a subclass of uri:URI.
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#association-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlss#> ;
+    dc:title "xml-stylesheet examples"@en ;
+    rdfs:comment """
+        One recommendation, one conforming document, two style sheets, two
+        associations, two processing instructions, one href that is a URI and
+        one href that is an IRI outside US-ASCII, one title quality, and one
+        parse-error situation. No IRI class is declared here.
+    """@en .
+
+# Declared again so assertions in this file are object-property assertions.
+# Domains, ranges other than iri:IRI, and labels stay in ontology/association.ttl.
+xmlss:hasHref a owl:ObjectProperty ;
+    rdfs:range iri:IRI .
+xmlss:states a owl:ObjectProperty .
+xmlss:hasAlternate a owl:ObjectProperty .
+xmlss:indicatesTitle a owl:ObjectProperty .
+xmlss:hasName a owl:ObjectProperty .
+xmlss:hasTitleText a owl:DatatypeProperty .
+
+xmlss:StylesheetProcessingInstruction owl:disjointWith iri:IRI .
+xmlss:StyleSheet owl:disjointWith iri:IRI .
+xmlss:PseudoAttributeName owl:disjointWith iri:IRI .
+
+xmlss:secondEdition a markup:Recommendation , markup:HostSpecification ;
+    markup:defines xmlss:xmlStylesheetLanguage ;
+    rdfs:label "Associating Style Sheets with XML documents, Second Edition"@en .
+
+xmlss:xmlStylesheetLanguage a xmlss:XmlStylesheetLanguage ;
+    rdfs:label "the xml-stylesheet rule-set"@en .
+
+xmlss:duplicateName a xmlss:ConformanceRule ;
+    rdfs:label "a pseudo-attribute name occurs at most once"@en .
+
+xmlss:sampleDocument a xmlss:ConformingDocument ;
+    rdfs:label "sample conforming document"@en .
+
+xmlss:sampleSheet a xmlss:StyleSheet ;
+    rdfs:label "sample style sheet"@en .
+
+xmlss:altSheet a xmlss:StyleSheet ;
+    rdfs:label "alternative style sheet"@en .
+
+xmlss:sampleAssociation a xmlss:StylesheetAssociation ;
+    gufo:mediates xmlss:sampleDocument , xmlss:sampleSheet ;
+    rdfs:label "association of the sample document with the sample style sheet"@en .
+
+xmlss:altAssociation a xmlss:StylesheetAssociation ;
+    gufo:mediates xmlss:sampleDocument , xmlss:altSheet ;
+    rdfs:label "association of the sample document with the alternative style sheet"@en .
+
+xmlss:hrefAscii a uri:URI ;
+    rdfs:label "href that is a URI, hence an IRI"@en .
+
+xmlss:hrefBeyond a iri:IriBeyondUsAscii ;
+    rdfs:label "href that is an IRI outside US-ASCII"@en .
+
+xmlss:sampleInstruction a xmlss:StylesheetProcessingInstruction ;
+    xmlss:hasHref xmlss:hrefAscii ;
+    xmlss:states xmlss:sampleAssociation ;
+    xmlss:hasAlternate xmlss:alternateNo ;
+    rdfs:label "sample xml-stylesheet processing instruction"@en .
+
+xmlss:sampleHref a xmlss:PseudoAttribute ;
+    gufo:inheresIn xmlss:sampleInstruction ;
+    xmlss:hasName xmlss:hrefName ;
+    rdfs:label "href pseudo-attribute of the sample instruction"@en .
+
+xmlss:altTitle a xmlss:InstructionTitle ;
+    gufo:inheresIn xmlss:altInstruction ;
+    xmlss:hasTitleText "Alternative style" ;
+    rdfs:label "title of the alternative instruction"@en .
+
+xmlss:altInstruction a xmlss:AlternativeStylesheetInstruction ;
+    xmlss:hasHref xmlss:hrefBeyond ;
+    xmlss:states xmlss:altAssociation ;
+    xmlss:hasAlternate xmlss:alternateYes ;
+    xmlss:indicatesTitle xmlss:altTitle ;
+    rdfs:label "alternative xml-stylesheet processing instruction"@en .
+
+xmlss:sampleProcessor a xmlss:XmlStylesheetProcessor , xmlss:ConsumingApplication ;
+    rdfs:label "sample processor playing the application role"@en .
+
+xmlss:sampleReport a xmlss:PseudoAttributeReport ;
+    rdfs:label "report of one parsing result"@en .
+
+xmlss:sampleError a xmlss:PseudoAttributeParseError ;
+    markup:violates xmlss:duplicateName ;
+    markup:violationSubject xmlss:sampleInstruction ;
+    rdfs:label "a repeated pseudo-attribute name"@en .

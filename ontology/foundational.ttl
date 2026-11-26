@@ -1,0 +1,71 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    dc:title "gUFO-Associating Style Sheets with XML documents spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for Associating Style Sheets with XML documents
+        Version 1.0 (Second Edition), W3C Recommendation 28 October 2010.
+        The reasoned spine imports http://purl.org/nemo/gufo#,
+        https://hiltonroscoe.com/ns/gufo/markup#, and
+        https://hiltonroscoe.com/ns/gufo/iri#.
+        The first two imports are not reference-table rows.
+        No domain class is declared. Classes are in ontology/association.ttl.
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        This module does not declare alignsWith. The alignment is ontology/alignment.ttl.
+        xmlss:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        Definitions are original wording.
+
+        Reference rows, before any domain axiom.
+
+        RFC 3987, January 2005. Appendix A cites Internationalized Resource
+        Identifiers (IRIs), M. Dürst and M. Suignard, IETF, January 2005.
+        https://hiltonroscoe.com/ns/gufo/iri# models that same RFC, January 2005.
+        T5, same construct for the href value. This spine imports that ontology
+        and uses iri:IRI. It does not declare a second IRI class and does not
+        subclass iri:IRI. uri:URI is a subclass of iri:IRI in that ontology.
+        iri:IRI is not a subclass of uri:URI. The href of an instruction is an
+        individual of iri:IRI, including an IRI that is not a URI.
+
+        XML. Appendix A cites Extensible Markup Language, W3C, November 2008,
+        at the undated latest-version IRI http://www.w3.org/TR/xml/.
+        It does not name the Fifth Edition or 26 November 2008.
+        gUFO-XML models XML 1.0 Fifth Edition, 26 November 2008.
+        T2. Citation in ontology/citations.ttl. Not an import. Not a subclass.
+        This ontology does not declare an element class.
+        The processing instruction aligns with the XML processing instruction.
+        The host document aligns with the XML document. Those triples are only
+        in ontology/alignment.ttl.
+
+        XML Information Set, February 2004, at http://www.w3.org/TR/xml-infoset/.
+        The entry does not name 4 February 2004. Not a queue edge of this spine.
+        T2. Citation. Not an import. Information items are not redeclared here.
+
+        Media Queries, April 2009; RFC 2616, June 1999; RFC 2119, March 1997;
+        and the IANA charset registry, May 2007. T4. Citation. No classes for
+        those documents. The character-level matches are recorded.
+
+        XSLT 2.0, January 2007, is non-normative. T4. Citation. The processing
+        instruction is not a style sheet and not an XSLT template. No template
+        class is declared. RFC 2068 is a non-normative citation of external links.
+
+        The first edition, 29 June 1999, is not this pin. Citation. The errata
+        of that edition are an erratum individual. They are not a second language.
+    """@en .
+
+xmlss:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
