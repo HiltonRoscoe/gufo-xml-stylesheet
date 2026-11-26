@@ -1,0 +1,136 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#clauses> a owl:Ontology ;
+    dc:title "xml-stylesheet clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of Associating Style Sheets with XML documents Version 1.0 (Second Edition), 28 October 2010. Numbers follow the recommendation. Extractor section ids are recorded in docs/clause-map.md. The HTML tables did not match the production extractor, so the productions are leaves here and empty in the extracted manifest. Not part of the reasoned ontology."@en .
+
+xmlss:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative false .
+
+xmlss:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Pseudo-attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-3-value a cov:Clause ;
+    cov:clauseNumber "3-value" ;
+    cov:clauseTitle "Pseudo-attribute value adjustments" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-1a a cov:Clause ;
+    cov:clauseNumber "1a" ;
+    cov:clauseTitle "PseudoAtts" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-prod-2 a cov:Clause ;
+    cov:clauseNumber "prod-2" ;
+    cov:clauseTitle "PseudoAtt" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-prod-3 a cov:Clause ;
+    cov:clauseNumber "prod-3" ;
+    cov:clauseTitle "PseudoAttValue" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-prod-4 a cov:Clause ;
+    cov:clauseNumber "prod-4" ;
+    cov:clauseTitle "PredefEntityRef" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "The xml-stylesheet processing instruction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-prod-1 a cov:Clause ;
+    cov:clauseNumber "prod-1" ;
+    cov:clauseTitle "StyleSheetPI" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4-order a cov:Clause ;
+    cov:clauseNumber "4-order" ;
+    cov:clauseTitle "External link order" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4-subset a cov:Clause ;
+    cov:clauseNumber "4-subset" ;
+    cov:clauseTitle "External subset presence" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4-type a cov:Clause ;
+    cov:clauseNumber "4-type" ;
+    cov:clauseTitle "Media type grammar" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4-media a cov:Clause ;
+    cov:clauseNumber "4-media" ;
+    cov:clauseTitle "Media query grammar" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4-charset a cov:Clause ;
+    cov:clauseNumber "4-charset" ;
+    cov:clauseTitle "Charset registry lookup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-4-title a cov:Clause ;
+    cov:clauseNumber "4-title" ;
+    cov:clauseTitle "Non-empty title text" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative true .
+
+xmlss:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Changes since the first edition" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:isNormative false .

@@ -1,0 +1,311 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows are in ontology/foundational.ttl, which this module imports.
+# The href value is an individual of iri:IRI. This module does not declare an IRI class
+# and does not subclass iri:IRI. The range of xmlss:hasHref is stated in the example
+# module. XML is not imported. This module does not declare an element class.
+# The processing instruction is not a style sheet and not an XSLT template.
+# No template class is declared. The relator is not the processing instruction.
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#association> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlss#> ;
+    dc:title "xml-stylesheet association"@en ;
+    rdfs:comment """
+        Classes for Associating Style Sheets with XML documents Version 1.0
+        (Second Edition), 28 October 2010. The spine imports the IRI ontology
+        because that edition matches. XML stays a citation. Alignment is
+        ontology/alignment.ttl. Definitions are original wording.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language and rules
+# ---------------------------------------------------------------------------
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+xmlss:XmlStylesheetLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "xml-stylesheet language"@en ;
+    skos:definition "The rule-set of this recommendation: pseudo-attributes and the xml-stylesheet processing instruction. A different rule-set is a different individual. The publication that states the rules is an object."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a Kind of gufo:Object."@en ;
+    cov:clauseNumber "2" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+xmlss:ConformanceRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance rule"@en ;
+    skos:definition "A rule of this recommendation. It is the same rule for every subject and does not itself succeed or fail."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The failure of a rule is xmlss:PseudoAttributeParseError."@en ;
+    cov:clauseNumber "2" .
+
+# ---------------------------------------------------------------------------
+# Software
+# ---------------------------------------------------------------------------
+
+# Particular: object. Stereotype: gufo:Kind.
+# Direct subclass of gufo:Object. The comment records why no finer class fits.
+xmlss:SoftwareModule a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "software module"@en ;
+    skos:definition "A software module that receives the information content of an XML document. The module is the object. Reporting a parsing result is a separate event."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a software module is not a functional complex, a collection, or a quantity."@en ;
+    cov:clauseNumber "2" .
+
+# Particular: object. Stereotype: gufo:SubKind.
+xmlss:XmlStylesheetProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlss:SoftwareModule ;
+    rdfs:label "xml-stylesheet processor"@en ;
+    skos:definition "A software module that processes xml-stylesheet instructions under this recommendation. It does not have to check the constraints on documents."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The processor is not the reporting event and not the processing instruction."@en ;
+    cov:clauseNumber "2" .
+
+# Particular: object. Stereotype: gufo:Role.
+xmlss:ConsumingApplication a owl:Class , gufo:Role ;
+    rdfs:subClassOf xmlss:SoftwareModule ;
+    rdfs:label "consuming application"@en ;
+    skos:definition "A role of a software module that consumes the pseudo-attribute analysis. The processor may play this role, or a larger module may play it while the processor is one of its parts. This recommendation states no conformance criterion for the role."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. Not a second kind of software."@en ;
+    cov:clauseNumber "2" .
+
+# ---------------------------------------------------------------------------
+# Document, style sheet, instruction, association
+# ---------------------------------------------------------------------------
+
+# Particular: object. Stereotype: gufo:Kind.
+xmlss:ConformingDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xmlss:SoftwareModule , xmlss:StyleSheet ,
+        xmlss:StylesheetProcessingInstruction , xmlss:StylesheetAssociation ;
+    rdfs:label "conforming document"@en ;
+    skos:definition "A document that satisfies every document-level criterion of this recommendation. The xml-stylesheet instructions in it name style sheets for that document."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The cited XML edition is not the modeled Fifth Edition, so this class is not a subclass of the XML document. ontology/alignment.ttl states markup:alignsWith. This class is not an element class."@en ;
+    cov:clauseNumber "2" .
+
+# Particular: object. Stereotype: gufo:Kind.
+xmlss:StyleSheet a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xmlss:SoftwareModule , xmlss:StylesheetProcessingInstruction ,
+        xmlss:StylesheetAssociation ;
+    rdfs:label "style sheet"@en ;
+    skos:definition "The resource an xml-stylesheet processing instruction names. It is not the processing instruction and not an XSLT template. A fragment of the same document may be that resource."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. XSLT 2.0 is a non-normative citation. No template class is declared. The resource is not the processing instruction that names it."@en ;
+    cov:clauseNumber "4" .
+
+# Particular: relator. Stereotype: gufo:Kind.
+xmlss:StylesheetAssociation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ,
+        [ a owl:Restriction ;
+          owl:onProperty gufo:mediates ;
+          owl:onClass xmlss:ConformingDocument ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ;
+          owl:onProperty gufo:mediates ;
+          owl:onClass xmlss:StyleSheet ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:disjointWith xmlss:SoftwareModule ;
+    rdfs:label "style sheet association"@en ;
+    skos:definition "The relationship an xml-stylesheet processing instruction states between one conforming document and one style sheet. The relator mediates those two endurants."@en ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. The relator mediates the document and the style sheet. It is not the processing instruction and not an element. This ontology does not declare an element class."@en ;
+    cov:clauseNumber "4" .
+
+# Particular: object. Stereotype: gufo:Kind.
+xmlss:StylesheetProcessingInstruction a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlss:hasHref ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlss:states ;
+          owl:onClass xmlss:StylesheetAssociation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:disjointWith xmlss:SoftwareModule , xmlss:StyleSheet , xmlss:StylesheetAssociation ,
+        xmlss:InstructionTitle , xmlss:PseudoAttribute ,
+        xmlss:PseudoAttributeReport , xmlss:PseudoAttributeParseError ,
+        xmlss:XmlStylesheetLanguage ;
+    rdfs:label "xml-stylesheet processing instruction"@en ;
+    skos:definition "A processing instruction whose target is xml-stylesheet and whose pseudo-attribute string parses. It names one style sheet by an IRI and states one association. It is not that style sheet and not an XSLT template."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The instruction is not a style sheet and not an XSLT template. The target spelled xml-stylesheet is not the reserved target spelled xml. The cited XML edition is not the modeled Fifth Edition, so this class is not a subclass of the XML processing instruction. ontology/alignment.ttl states markup:alignsWith. The href is an IRI individual. This class is not an IRI class and not an element class."@en ;
+    cov:clauseNumber "4" , "prod-1" .
+
+# Particular: object. Stereotype: gufo:SubKind.
+xmlss:AlternativeStylesheetInstruction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlss:StylesheetProcessingInstruction ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlss:hasAlternate ;
+          owl:hasValue xmlss:alternateYes ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlss:indicatesTitle ;
+          owl:someValuesFrom xmlss:InstructionTitle ] ;
+    rdfs:label "alternative style sheet instruction"@en ;
+    skos:definition "An xml-stylesheet processing instruction that marks the named style sheet as an alternative and indicates a title. A non-empty title is a character constraint and is not a cardinality."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Presence of the title quality is stated here. Emptiness of the title text is recorded on clause 4-title."@en ;
+    cov:clauseNumber "4" .
+
+# Particular: object. Stereotype: gufo:Role.
+xmlss:IgnoredProcessingInstruction a owl:Class , gufo:Role ;
+    rdfs:subClassOf xmlss:StylesheetProcessingInstruction ;
+    rdfs:label "ignored processing instruction"@en ;
+    skos:definition "A role of an xml-stylesheet processing instruction that appears in a document type declaration and is not reported to the application."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. The instruction remains an instruction when it is reported. This role is not a second kind of instruction."@en ;
+    cov:clauseNumber "4" .
+
+# ---------------------------------------------------------------------------
+# Pseudo-attributes
+# ---------------------------------------------------------------------------
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+xmlss:PseudoAttributeName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:oneOf ( xmlss:hrefName xmlss:typeName xmlss:titleName
+                    xmlss:mediaName xmlss:charsetName xmlss:alternateName ) ] ;
+    rdfs:label "pseudo-attribute name"@en ;
+    skos:definition "One of the six names an xml-stylesheet processing instruction may carry: href, type, title, media, charset, and alternate. No other name is in this set."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The name is not the IRI that is the href value."@en ;
+    cov:clauseNumber "3" , "4" .
+
+xmlss:hrefName a xmlss:PseudoAttributeName ;
+    rdfs:label "href"@en .
+xmlss:typeName a xmlss:PseudoAttributeName ;
+    rdfs:label "type"@en .
+xmlss:titleName a xmlss:PseudoAttributeName ;
+    rdfs:label "title"@en .
+xmlss:mediaName a xmlss:PseudoAttributeName ;
+    rdfs:label "media"@en .
+xmlss:charsetName a xmlss:PseudoAttributeName ;
+    rdfs:label "charset"@en .
+xmlss:alternateName a xmlss:PseudoAttributeName ;
+    rdfs:label "alternate"@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( xmlss:hrefName xmlss:typeName xmlss:titleName
+                  xmlss:mediaName xmlss:charsetName xmlss:alternateName ) .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+xmlss:AlternateKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xmlss:PseudoAttributeName ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:oneOf ( xmlss:alternateYes xmlss:alternateNo ) ] ;
+    rdfs:label "alternate keyword"@en ;
+    skos:definition "One of the two keywords of the alternate pseudo-attribute. The keywords are yes and no."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "4" .
+
+xmlss:alternateYes a xmlss:AlternateKeyword ;
+    rdfs:label "yes"@en .
+xmlss:alternateNo a xmlss:AlternateKeyword ;
+    rdfs:label "no"@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( xmlss:alternateYes xmlss:alternateNo ) .
+
+# Particular: mode. Stereotype: gufo:Kind.
+xmlss:PseudoAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ,
+        [ a owl:Restriction ;
+          owl:onProperty gufo:inheresIn ;
+          owl:onClass xmlss:StylesheetProcessingInstruction ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlss:hasName ;
+          owl:onClass xmlss:PseudoAttributeName ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:disjointWith xmlss:InstructionTitle ;
+    rdfs:label "pseudo-attribute"@en ;
+    skos:definition "An intrinsic mode of an xml-stylesheet processing instruction. It has one name from the closed set. It is not an element attribute."@en ;
+    rdfs:comment "Particular: mode. Stereotype: gufo:Kind. The character-level match of the value is recorded. This class is not an element attribute and not an element class."@en ;
+    cov:clauseNumber "3" .
+
+# Particular: situation. Stereotype: gufo:SituationType.
+xmlss:PseudoAttributeParseError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "pseudo-attribute parse error"@en ;
+    skos:definition "A situation in which a pseudo-attribute string fails to parse. The string is unmatched, a character reference is illegal, or a name is repeated."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The situation is not the processor and not the instruction."@en ;
+    cov:clauseNumber "3" .
+
+# Particular: quality. Stereotype: gufo:Kind.
+xmlss:InstructionTitle a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ,
+        [ a owl:Restriction ;
+          owl:onProperty gufo:inheresIn ;
+          owl:onClass xmlss:StylesheetProcessingInstruction ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlss:hasTitleText ;
+          owl:onDataRange xsd:string ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "instruction title"@en ;
+    skos:definition "The title quality of an xml-stylesheet processing instruction. The literal is carried by xmlss:hasTitleText."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The literal uses gufo:hasQualityValue through xmlss:hasTitleText. The quality is not the instruction."@en ;
+    cov:clauseNumber "4" .
+
+# Particular: event. Stereotype: gufo:EventType.
+xmlss:PseudoAttributeReport a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xmlss:SoftwareModule ;
+    rdfs:label "pseudo-attribute report"@en ;
+    skos:definition "An event in which an xml-stylesheet processor reports one parsing result to an application."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The processor is the object that participates. This class is the event, not the processor and not the instruction."@en ;
+    cov:clauseNumber "4" .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+xmlss:hasHref a owl:ObjectProperty ;
+    rdfs:domain xmlss:StylesheetProcessingInstruction ;
+    rdfs:label "has href"@en ;
+    skos:definition "Relates an xml-stylesheet processing instruction to the IRI individual that is its href. Not every IRI is a URI."@en ;
+    rdfs:comment "The range iri:IRI is stated in ontology/association-abox.ttl. This ontology does not declare an IRI class. iri:IRI is not a subclass of uri:URI."@en ;
+    cov:clauseNumber "4" .
+
+xmlss:states a owl:ObjectProperty , owl:InverseFunctionalProperty ;
+    rdfs:domain xmlss:StylesheetProcessingInstruction ;
+    rdfs:range xmlss:StylesheetAssociation ;
+    rdfs:label "states"@en ;
+    skos:definition "Relates an xml-stylesheet processing instruction to the association it states. The instruction is not that association."@en ;
+    rdfs:comment "Inverse-functional: one association is stated by at most one instruction."@en ;
+    cov:clauseNumber "4" .
+
+xmlss:hasName a owl:ObjectProperty ;
+    rdfs:domain xmlss:PseudoAttribute ;
+    rdfs:range xmlss:PseudoAttributeName ;
+    rdfs:label "has name"@en ;
+    skos:definition "Relates a pseudo-attribute to its name. The name is one of the six closed individuals."@en ;
+    cov:clauseNumber "3" .
+
+xmlss:hasAlternate a owl:ObjectProperty ;
+    rdfs:domain xmlss:StylesheetProcessingInstruction ;
+    rdfs:range xmlss:AlternateKeyword ;
+    rdfs:label "has alternate"@en ;
+    skos:definition "Relates an xml-stylesheet processing instruction to the alternate keyword, when one is present. The keyword is yes or no."@en ;
+    cov:clauseNumber "4" .
+
+xmlss:indicatesTitle a owl:ObjectProperty ;
+    rdfs:domain xmlss:StylesheetProcessingInstruction ;
+    rdfs:range xmlss:InstructionTitle ;
+    rdfs:label "indicates title"@en ;
+    skos:definition "Relates an xml-stylesheet processing instruction to the title quality that inheres in it."@en ;
+    cov:clauseNumber "4" .
+
+xmlss:hasTitleText a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xmlss:InstructionTitle ;
+    rdfs:range xsd:string ;
+    rdfs:label "has title text"@en ;
+    skos:definition "The literal of an instruction title. A subproperty of gufo:hasQualityValue."@en ;
+    rdfs:comment "Domain is the quality, not the processing instruction."@en ;
+    cov:clauseNumber "4" .

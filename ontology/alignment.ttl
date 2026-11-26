@@ -1,0 +1,26 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. This module does not import the XML ontology.
+# markup:alignsWith is the markup property. It is not redeclared here.
+# A triple here is not rdfs:subClassOf. This module does not declare an element class.
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlss#> ;
+    dc:title "xml-stylesheet alignment"@en ;
+    rdfs:comment """
+        Same idea, cited edition is not the modeled edition.
+        The bibliographic XML entry is November 2008 at the undated latest-version IRI.
+        gUFO-XML models XML 1.0 Fifth Edition, 26 November 2008.
+        The host document aligns with the XML document.
+        The xml-stylesheet processing instruction aligns with the XML processing instruction.
+        Neither is a subclass. The instruction is not aligned with an element.
+        This module does not declare an element class.
+    """@en .
+
+xmlss:ConformingDocument markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+
+xmlss:StylesheetProcessingInstruction markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#ProcessingInstruction> .

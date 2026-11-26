@@ -1,0 +1,54 @@
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#citations-cq> a owl:Ontology ;
+    dc:title "xml-stylesheet citation questions"@en ;
+    rdfs:comment "The cited XML edition and the modeled Fifth Edition are different strings. RFC 3987 is recorded without modeledBy. These questions do not expect a count of 0."@en .
+
+xmlss:cq-xml-editions-differ a cq:Question ;
+    cq:id "xml-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+            <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xmlss:cq-first-edition-differs a cq:Question ;
+    cq:id "first-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+            <https://hiltonroscoe.com/ns/gufo/xmlss#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xmlss:cq-iri-has-no-modeled-by a cq:Question ;
+    cq:id "iri-citation-omits-modeled-by" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+            xmlss:citedIri cit:citedEdition ?edition .
+            FILTER NOT EXISTS { xmlss:citedIri cit:modeledBy ?ontology }
+        }
+        """ .
