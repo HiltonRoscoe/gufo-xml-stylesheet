@@ -1,0 +1,37 @@
+machine PrologReport_flag /* Superposition. phase is retained. reportedFlag records that the application has the parsing result. The gluing invariant is phase = reported exactly when reportedFlag is TRUE. */
+
+refines PrologReport
+
+sees XmlssPrologReport
+
+variables
+  phase /* Retained from PrologReport. */
+  reportedFlag /* The application has received the parsing result. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag reportedFlag∈BOOL
+  @glue phase=reported⇔reportedFlag=TRUE /* Gluing invariant. Reported is exactly a completed report. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag reportedFlag ≔ FALSE
+  end
+
+  event report /* Same guards as the abstract event. Sets the flag as the phase becomes reported. */
+  refines report
+  any processor application place
+  where
+  @grd_phase phase=pending
+  @grd_processor processor∈Module
+  @grd_application application∈Module
+  @grd_place_type place∈Place
+  @grd_place place=inDocumentChildren
+  then
+  @act_phase phase ≔ reported
+  @act_flag reportedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,27 @@
+machine ParseReject /* Abstract machine for clause 3. Parsing yields a parse-error situation when the string is unmatched, a character reference is illegal, or a name is repeated. No class types this occurrence. */
+
+sees XmlssParseError
+
+variables
+  phase /* Current parsing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event reject /* The parsing result is the parse-error situation. The instruction and the situation stay distinct. */
+  any err cause
+  where
+  @grd_phase phase=pending
+  @grd_err err∈ParseError
+  @grd_cause cause∈Cause
+  then
+  @act_phase phase ≔ rejected
+  end
+
+end
