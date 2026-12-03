@@ -1,0 +1,18 @@
+context XmlssPrologReport /* Shallow carriers for clause 4. Module is xmlss:SoftwareModule. The processor and the consuming application are not separate carriers: one individual may be both, and the sample says so. Place and Phase are machine state. They are not information items. The association module does not import this file. */
+
+sets
+  Module /* Individuals of xmlss:SoftwareModule. */
+  Place /* inDocumentChildren or inDocumentType. Not an OWL class. */
+  Phase /* pending or reported. Not an OWL class. */
+
+constants
+  inDocumentChildren
+  inDocumentType
+  pending
+  reported
+
+axioms
+  @places partition(Place,{inDocumentChildren},{inDocumentType}) /* The two places are distinct and exhaust Place. */
+  @phases partition(Phase,{pending},{reported}) /* The two phases are distinct and exhaust Phase. */
+
+end

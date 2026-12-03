@@ -1,0 +1,14 @@
+context XmlssParseSuccess /* Shallow carriers for clause 3. Attribute is xmlss:PseudoAttribute. Phase is machine state and is not a gUFO class. The attribute set is not the parse-error set. The association module does not import this file. */
+
+sets
+  Attribute /* Individuals of xmlss:PseudoAttribute. */
+  Phase /* pending or parsed. Not an OWL class. */
+
+constants
+  pending
+  parsed
+
+axioms
+  @phases partition(Phase,{pending},{parsed}) /* The two phases are distinct and exhaust Phase. */
+
+end

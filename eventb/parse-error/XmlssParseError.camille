@@ -1,0 +1,19 @@
+context XmlssParseError /* Shallow carriers for clause 3. ParseError is xmlss:PseudoAttributeParseError. Cause and Phase are machine state and are not gUFO classes. Cause is not the six pseudo-attribute names and not the conformance-rule individual. The association module does not import this file. */
+
+sets
+  ParseError /* Individuals of xmlss:PseudoAttributeParseError. The situation stays distinct from the instruction. */
+  Cause /* unmatched, illegalCharacter, or repeatedName. Not an OWL class. */
+  Phase /* pending or rejected. Not an OWL class. */
+
+constants
+  unmatched
+  illegalCharacter
+  repeatedName
+  pending
+  rejected
+
+axioms
+  @causes partition(Cause,{unmatched},{illegalCharacter},{repeatedName}) /* The three causes are distinct and exhaust Cause. */
+  @phases partition(Phase,{pending},{rejected}) /* The two phases are distinct and exhaust Phase. */
+
+end

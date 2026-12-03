@@ -34,9 +34,26 @@ ontology/extracted-manifest.txt   re-extraction of the pinned HTML
 ontology/provisions.tsv           empty requirement table
 cq/                               competency-question catalogs the gate executes
 docs/clause-map.md                clause to phase map
+eventb/                           Camille developments and the Event-B registry
 tests are under src/test/java
 ci/gate.ps1
 ```
+
+## Event-B
+
+The closure document for the encoded clauses is `https://hiltonroscoe.com/ns/gufo/xmlss#association`. It imports the spine, and the spine imports gUFO, `https://hiltonroscoe.com/ns/gufo/markup#`, and `https://hiltonroscoe.com/ns/gufo/iri#`. gUFO-markup has no Event-B model; its README on main records that it stays unrefined. gUFO-RFC 3987 has no Event-B model; its README on main records that RFC 3987 behavior stays in OWL. `xmlss:hasHref` stays a functional link to `iri:IRI`. This ontology does not import `https://hiltonroscoe.com/ns/gufo/xml#`. The XML machines are not carriers. An alignment triple is not an import.
+
+Three developments state the transitions. Each concrete event repeats the abstract guards and sets a flag. The gluing invariant is `phase=<after>⇔<flag>=TRUE`.
+
+| Development | Clause | What changes |
+|---|---|---|
+| `eventb/parse-error/` | 3 | Parsing yields `xmlss:PseudoAttributeParseError` when the string is unmatched, a character reference is illegal, or a name is repeated. |
+| `eventb/parse-success/` | 3 | When parsing has not failed, the result is the set of `xmlss:PseudoAttribute` individuals. |
+| `eventb/prolog-report/` | 4 | `xmlss:PseudoAttributeReport` delivers that result when the instruction is in the document children. |
+
+The processor and the consuming application share one carrier set, `xmlss:SoftwareModule`. The sample individual plays both roles, so the machine does not split them into disjoint sets. A document-type instruction may be reported or ignored. The edition does not choose, so that sentence is recorded. Character replacement, the productions, the media-type and media-query grammars, the charset registry, a non-empty title, and the external-link order have no closure document, or the after-state is a class this closure does not import. The registry is `eventb/behavior-coverage.ttl`. It does not import the association module.
+
+The Rodin job is `.github/workflows/eventb.yml`. It translates with the harness pin in `ci/upstream.lock`. It is not a required check.
 
 Write the clause map before adding a class. Generation declares no domain class. Do not fill the empty spine with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.
 

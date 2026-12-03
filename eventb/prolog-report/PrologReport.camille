@@ -1,0 +1,29 @@
+machine PrologReport /* Abstract machine for clause 4. xmlss:PseudoAttributeReport delivers one parsing result to the application when the instruction is in the document children. A document-type instruction is not this event. */
+
+sees XmlssPrologReport
+
+variables
+  phase /* Current reporting phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event report /* Report the parsing result. The processor and the application stay software modules, and either may be the same individual. */
+  any processor application place
+  where
+  @grd_phase phase=pending
+  @grd_processor processor∈Module
+  @grd_application application∈Module
+  @grd_place_type place∈Place
+  @grd_place place=inDocumentChildren
+  then
+  @act_phase phase ≔ reported
+  end
+
+end
