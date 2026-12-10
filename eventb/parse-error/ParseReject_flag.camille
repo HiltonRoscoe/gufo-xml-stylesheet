@@ -1,0 +1,35 @@
+machine ParseReject_flag /* Superposition. phase is retained. rejectedFlag is the machine view of the parse-error situation obtaining. The gluing invariant is phase = rejected exactly when rejectedFlag is TRUE. */
+
+refines ParseReject
+
+sees XmlssParseError
+
+variables
+  phase /* Retained from ParseReject. */
+  rejectedFlag /* The parsing result is the parse-error situation. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag rejectedFlag∈BOOL
+  @glue phase=rejected⇔rejectedFlag=TRUE /* Gluing invariant. Rejected is exactly a parse-error situation. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag rejectedFlag ≔ FALSE
+  end
+
+  event reject /* Same guards as the abstract event. Sets the flag as the phase becomes rejected. */
+  refines reject
+  any err cause
+  where
+  @grd_phase phase=pending
+  @grd_err err∈ParseError
+  @grd_cause cause∈Cause
+  then
+  @act_phase phase ≔ rejected
+  @act_flag rejectedFlag ≔ TRUE
+  end
+
+end

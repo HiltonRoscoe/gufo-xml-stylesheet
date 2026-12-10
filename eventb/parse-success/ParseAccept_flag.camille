@@ -1,0 +1,39 @@
+machine ParseAccept_flag /* Superposition. phase and failed are retained. parsedFlag records that the result is the set of pseudo-attributes. The gluing invariant is phase = parsed exactly when parsedFlag is TRUE. */
+
+refines ParseAccept
+
+sees XmlssParseSuccess
+
+variables
+  phase /* Retained from ParseAccept. */
+  failed /* Retained. Acceptance stays enabled only while parsing has not failed. */
+  parsedFlag /* The result is the set of pseudo-attributes. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_failed failed∈BOOL
+  @typing_flag parsedFlag∈BOOL
+  @glue phase=parsed⇔parsedFlag=TRUE /* Gluing invariant. Parsed is exactly a set of pseudo-attributes. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_failed failed ≔ FALSE
+  @init_flag parsedFlag ≔ FALSE
+  end
+
+  event accept /* Same guards and retained assignments as the abstract event. Sets the flag. */
+  refines accept
+  any attribute
+  where
+  @grd_phase phase=pending
+  @grd_attribute attribute∈Attribute
+  @grd_clean failed=FALSE
+  then
+  @act_phase phase ≔ parsed
+  @act_failed failed ≔ FALSE
+  @act_flag parsedFlag ≔ TRUE
+  end
+
+end

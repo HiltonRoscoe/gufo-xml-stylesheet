@@ -1,0 +1,31 @@
+machine ParseAccept /* Abstract machine for clause 3. When parsing has not failed, the result is the set of pseudo-attributes. No class types this occurrence. The failure causes are the parse-error machine. */
+
+sees XmlssParseSuccess
+
+variables
+  phase /* Current parsing phase. */
+  failed /* TRUE when the result is a parse error. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_failed failed∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_failed failed ≔ FALSE
+  end
+
+  event accept /* The parsing result is the set of pseudo-attributes. */
+  any attribute
+  where
+  @grd_phase phase=pending
+  @grd_attribute attribute∈Attribute
+  @grd_clean failed=FALSE
+  then
+  @act_phase phase ≔ parsed
+  @act_failed failed ≔ FALSE
+  end
+
+end

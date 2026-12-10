@@ -1,0 +1,397 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlss: <https://hiltonroscoe.com/ns/gufo/xmlss#> .
+
+# Sentences of Associating Style Sheets with XML documents 1.0 (Second Edition),
+# 28 October 2010, considered for Rodin. Not part of the reasoned ontology.
+# The reasoned modules do not import this document or
+# https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+# This registry does not import https://hiltonroscoe.com/ns/gufo/xmlss#.
+
+<https://hiltonroscoe.com/ns/gufo/xmlss#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "xml-stylesheet Event-B coverage"@en ;
+    rdfs:comment "Behavioral sentences of the 28 October 2010 recommendation. Camille developments live in sibling directories. The closure document for clauses 2, 3, 4, and prod-1 is https://hiltonroscoe.com/ns/gufo/xmlss#association."@en .
+
+# --- parse error (clause 3) -------------------------------------------------
+
+xmlss:EventB-parse-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlss:PseudoAttributeParseError ;
+    ebcov:rodinComponent "ParseReject.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "err∈ParseError" ;
+    ebcov:guard "cause∈Cause" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError; class: Transition; claim: phase=pending / cause in unmatched, illegalCharacter, repeatedName / phase=rejected. Parsing yields a parse-error situation when the string is unmatched, a character reference is illegal, or a name is repeated. No class types the occurrence. The situation stays distinct from the instruction."@en ;
+    rdfs:label "parse-error abstract event"@en .
+
+xmlss:EventB-parse-error-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlssParseError.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state pending rejected. Phase partition pending and rejected is machine state for the parse-error development. It is not a gUFO class."@en ;
+    rdfs:label "parse-error phase"@en .
+
+xmlss:EventB-parse-error-cause a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlssParseError.buc" ;
+    ebcov:rodinElement "Cause" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state unmatched illegalCharacter repeatedName. The three causes are machine state. They are not the six pseudo-attribute names and not the conformance-rule individual."@en ;
+    rdfs:label "parse-error causes"@en .
+
+xmlss:EventB-parse-error-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlss:PseudoAttributeParseError ;
+    ebcov:rodinComponent "XmlssParseError.buc" ;
+    ebcov:rodinElement "ParseError" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError; class: Transition; claim: carrier set ParseError. The set carries the parse-error situation. It is not a split of that class and it is not the pseudo-attribute set."@en ;
+    rdfs:label "parse-error carrier set"@en .
+
+xmlss:EventB-parse-error-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlss:PseudoAttributeParseError ;
+    ebcov:rodinComponent "ParseReject_flag.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:refines "reject" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "err∈ParseError" ;
+    ebcov:guard "cause∈Cause" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "rejectedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError; class: Transition; claim: phase=pending / cause in unmatched, illegalCharacter, repeatedName / phase=rejected / rejectedFlag=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rejectedFlag."@en ;
+    rdfs:label "parse-error concrete event"@en .
+
+xmlss:EventB-parse-error-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlss:PseudoAttributeParseError ;
+    ebcov:rodinComponent "ParseReject_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError; class: Transition; claim: phase=rejected⇔rejectedFlag=TRUE. Gluing invariant phase=rejected⇔rejectedFlag=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "parse-error glue"@en .
+
+xmlss:EventB-parse-error-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlss:PseudoAttributeParseError ;
+    ebcov:rodinComponent "ParseReject_flag.bum" ;
+    ebcov:rodinElement "rejectedFlag" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError; class: Transition; claim: rejectedFlag=TRUE. The flag records the parse-error situation. It is not a new class."@en ;
+    rdfs:label "parse-error flag"@en .
+
+# --- parse success (clause 3) -----------------------------------------------
+
+xmlss:EventB-parse-success a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rodinComponent "ParseAccept.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "failed=FALSE" ;
+    ebcov:action "phase ≔ parsed" ;
+    ebcov:action "failed ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Transition; claim: phase=pending / failed=FALSE / phase=parsed. When the result is not an error, parsing yields the set of pseudo-attributes matched from the string. No class types the occurrence. The failure causes stay in the parse-error machine. This after-state is not among that machine's after-values."@en ;
+    rdfs:label "parse-success abstract event"@en .
+
+xmlss:EventB-parse-success-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlssParseSuccess.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state pending parsed. Phase partition pending and parsed is machine state for the parse-success development. It is not a gUFO class."@en ;
+    rdfs:label "parse-success phase"@en .
+
+xmlss:EventB-parse-success-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rodinComponent "XmlssParseSuccess.buc" ;
+    ebcov:rodinElement "Attribute" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Transition; claim: carrier set Attribute. The set carries the pseudo-attribute. It is not the parse-error set."@en ;
+    rdfs:label "parse-success carrier set"@en .
+
+xmlss:EventB-parse-success-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rodinComponent "ParseAccept_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "failed=FALSE" ;
+    ebcov:action "phase ≔ parsed" ;
+    ebcov:action "failed ≔ FALSE" ;
+    ebcov:action "parsedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Transition; claim: phase=pending / failed=FALSE / phase=parsed / parsedFlag=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets parsedFlag."@en ;
+    rdfs:label "parse-success concrete event"@en .
+
+xmlss:EventB-parse-success-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rodinComponent "ParseAccept_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Transition; claim: phase=parsed⇔parsedFlag=TRUE. Gluing invariant phase=parsed⇔parsedFlag=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "parse-success glue"@en .
+
+xmlss:EventB-parse-success-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rodinComponent "ParseAccept_flag.bum" ;
+    ebcov:rodinElement "parsedFlag" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Transition; claim: parsedFlag=TRUE. The flag records that the result is the set of pseudo-attributes. It is not a new class."@en ;
+    rdfs:label "parse-success flag"@en .
+
+# --- prolog report (clause 4) -----------------------------------------------
+
+xmlss:EventB-prolog-report a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PrologReport.bum" ;
+    ebcov:rodinElement "report" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "processor∈Module" ;
+    ebcov:guard "application∈Module" ;
+    ebcov:guard "place∈Place" ;
+    ebcov:guard "place=inDocumentChildren" ;
+    ebcov:action "phase ≔ reported" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Transition; claim: phase=pending / place=inDocumentChildren / phase=reported. A processor reports one parsing result to the application when the instruction is among the document children. The phase is machine state. The processor and the application are one software-module set, because one individual may be both."@en ;
+    rdfs:label "prolog-report abstract event"@en .
+
+xmlss:EventB-prolog-report-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlssPrologReport.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Transition; claim: machine-state pending reported. Phase partition pending and reported is machine state for the report. It is not a gUFO class."@en ;
+    rdfs:label "prolog-report phase"@en .
+
+xmlss:EventB-prolog-report-place a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlssPrologReport.buc" ;
+    ebcov:rodinElement "Place" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Transition; claim: machine-state inDocumentChildren inDocumentType. The place partition is machine state. It is not an information item and not a second instruction class. The document-type constant is not an event. The optional report is the recorded row for that choice."@en ;
+    rdfs:label "prolog-report place"@en .
+
+xmlss:EventB-prolog-report-module a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlss:SoftwareModule ;
+    ebcov:rodinComponent "XmlssPrologReport.buc" ;
+    ebcov:rodinElement "Module" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#SoftwareModule; class: Transition; claim: carrier set Module. One set carries the software module. The processor and the consuming application are not split into disjoint carriers."@en ;
+    rdfs:label "prolog-report module set"@en .
+
+xmlss:EventB-prolog-report-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PrologReport_flag.bum" ;
+    ebcov:rodinElement "report" ;
+    ebcov:refines "report" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "processor∈Module" ;
+    ebcov:guard "application∈Module" ;
+    ebcov:guard "place∈Place" ;
+    ebcov:guard "place=inDocumentChildren" ;
+    ebcov:action "phase ≔ reported" ;
+    ebcov:action "reportedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Transition; claim: phase=pending / place=inDocumentChildren / phase=reported / reportedFlag=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets reportedFlag."@en ;
+    rdfs:label "prolog-report concrete event"@en .
+
+xmlss:EventB-prolog-report-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PrologReport_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Transition; claim: phase=reported⇔reportedFlag=TRUE. Gluing invariant phase=reported⇔reportedFlag=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "prolog-report glue"@en .
+
+xmlss:EventB-prolog-report-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PrologReport_flag.bum" ;
+    ebcov:rodinElement "reportedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Transition; claim: reportedFlag=TRUE. The flag records that the application has the parsing result. It is not a new class."@en ;
+    rdfs:label "prolog-report flag"@en .
+
+# --- left in OWL (closure document is the association module) ---------------
+
+xmlss:EventB-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:ConformingDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#ConformingDocument; class: Classification; claim: enumeration document must and processor must. A conforming document meets every document-level must, including the ban on a target of xml-stylesheet whose parsing result is an error, and the recommendation against an instruction in the document type declaration. A conforming processor meets every processor-level must and does not have to enforce the document constraints. Those are properties of the individuals, with no before and no after. The document is not a subclass of the rule."@en ;
+    rdfs:label "conformance classes"@en .
+
+xmlss:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:XmlStylesheetProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#XmlStylesheetProcessor; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xmlss#SoftwareModule. The processor is a software module. The consuming application is a role of that same kind, and the processor may play the role. The two are not disjoint carriers."@en ;
+    rdfs:label "processor and application"@en .
+
+xmlss:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:XmlStylesheetLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#XmlStylesheetLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The parsing rules are the rule-set of this recommendation. A conformance rule is a constraint and does not itself succeed or fail. The publication and the language stay distinct."@en ;
+    rdfs:label "language and rules"@en .
+
+xmlss:EventB-result-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError. A parsing result is either a set of pseudo-attributes or an error. The two classes stay distinct. This row does not merge them into one carrier."@en ;
+    rdfs:label "result is attributes or an error"@en .
+
+xmlss:EventB-pseudo-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:PseudoAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttribute; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeName. A pseudo-attribute inheres in one instruction and has one name. The name is one of href, type, title, media, charset, and alternate. No other name is in the set. The name is not the href IRI."@en ;
+    rdfs:label "pseudo-attribute and its name"@en .
+
+xmlss:EventB-parse-error-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:PseudoAttributeParseError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeParseError; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Violation. The parse error is a situation. markup:violates and markup:violationSubject stay the links that constitute it. The situation is not the processor and not the instruction."@en ;
+    rdfs:label "parse error is a situation"@en .
+
+xmlss:EventB-association a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:StylesheetAssociation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#StylesheetAssociation; class: Classification; claim: cardinality https://purl.org/nemo/gufo#mediates. The association mediates one conforming document and one style sheet. The instruction, the style sheet, and the association are disjoint. xmlss:states is inverse-functional, so one association is stated by at most one instruction. The instruction is not the style sheet and not an XSLT template."@en ;
+    rdfs:label "association relator"@en .
+
+xmlss:EventB-href a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:StylesheetProcessingInstruction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#StylesheetProcessingInstruction; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xmlss#hasHref. An instruction has one href, and that value is an individual of https://hiltonroscoe.com/ns/gufo/iri#IRI. The IRI grammar stays in that ontology. This development does not restate it. hasHref stays a functional link."@en ;
+    rdfs:label "href is one IRI"@en .
+
+xmlss:EventB-alternate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:AlternateKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#AlternateKeyword; class: Classification; claim: enumeration. The alternate value is yes or no. An alternative instruction has alternate yes and indicates a title. Presence of the title is this restriction. Emptiness of the title text is the recorded row for clause 4-title."@en ;
+    rdfs:label "alternate keyword"@en .
+
+xmlss:EventB-ignored a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:IgnoredProcessingInstruction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#IgnoredProcessingInstruction; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xmlss#StylesheetProcessingInstruction. An instruction that is not reported is ignored. The ignored instruction is a role, not a second kind of instruction."@en ;
+    rdfs:label "ignored instruction"@en .
+
+xmlss:EventB-production a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "prod-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:StylesheetProcessingInstruction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#StylesheetProcessingInstruction; class: Shape; claim: order StyleSheetPI. The StyleSheetPI production is the spelling of one instruction. The shape is not a phase. Tokens defined only in XML are not carriers."@en ;
+    rdfs:label "StyleSheetPI production"@en .
+
+xmlss:EventB-title-quality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlss:InstructionTitle ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlss#InstructionTitle; class: Classification; claim: inherence https://purl.org/nemo/gufo#inheresIn. The title is a quality that inheres in the instruction. xmlss:hasTitleText is the functional link for the literal. The quality is not the instruction."@en ;
+    rdfs:label "instruction title"@en .
+
+# --- recorded ----------------------------------------------------------------
+
+xmlss:EventB-dtd-report a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlss#PseudoAttributeReport; carrier: none; class: Undetermined; claim: unresolved. For an instruction in the document type declaration, a processor may report the parsing result and may leave the instruction unreported. The edition does not choose. The prolog-report machine is the required report for an instruction in the document children, and it does not add this choice."@en ;
+    rdfs:label "document-type report is optional"@en .
+
+xmlss:EventB-application-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "4-order" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. How an application uses the analysis is out of scope and may vary from application to application. The type and charset values are intended for use only when no other source is available, and the edition does not require that use. The application also decides whether the order of associations affects processing. No single after-state is stated."@en ;
+    rdfs:label "application use is not fixed"@en .
+
+xmlss:EventB-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. The recommendation is written in the infoset vocabulary. A potential xml-stylesheet processing instruction is an information item with the target xml-stylesheet, placed in the document children or in the document type declaration. This closure does not import https://hiltonroscoe.com/ns/gufo/infoset#. The place of a report is machine state in the prolog-report development and is not an information item."@en ;
+    rdfs:label "infoset is not imported"@en .
+
+xmlss:EventB-xml a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "3-value" ;
+    ebcov:clauseNumber "1a" ;
+    ebcov:clauseNumber "prod-2" ;
+    ebcov:clauseNumber "prod-3" ;
+    ebcov:clauseNumber "prod-4" ;
+    ebcov:clauseNumber "4-subset" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Grammar tokens this edition does not define, the character a character reference denotes, and whether a processing instruction in an unread external subset is present, are XML. The value procedure also replaces the five predefined entity references and removes the surrounding quotes. Leaves 3-value, 1a, prod-2, prod-3, prod-4, and 4-subset have no addressed term and no class with that clause number, so they have no closure document. https://hiltonroscoe.com/ns/gufo/xml# is not imported. The illegal-character cause in the parse-error machine is machine state, not an XML class."@en ;
+    rdfs:label "XML is not imported"@en .
+
+xmlss:EventB-xslt-note a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xslt30#. The note on an embedded style sheet points at XSLT 2.0. That note is non-normative. https://hiltonroscoe.com/ns/gufo/xslt30# models a different edition and is not imported. No template class is a carrier."@en ;
+    rdfs:label "XSLT note is not imported"@en .
+
+xmlss:EventB-external-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-order" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order external association before xml-stylesheet association. External links are ordered before the associations the instructions state. The shape is not a phase. The leaf has no addressed term and no class with this clause number, so there is no closure document. How the application uses that order is the undetermined row."@en ;
+    rdfs:label "external link order"@en .
+
+xmlss:EventB-media-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-type" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported RFC 2616 media-type. If type is specified, its value matches the media-type production of RFC 2616. No ontology of that RFC is imported. The leaf has no addressed term and no class with this clause number, so there is no closure document."@en ;
+    rdfs:label "media type grammar"@en .
+
+xmlss:EventB-media-query a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-media" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported Media Queries April 2009. If media is specified, its value matches the media query list of the Media Queries recommendation of April 2009. No ontology of that recommendation is imported. The leaf has no closure document."@en ;
+    rdfs:label "media query grammar"@en .
+
+xmlss:EventB-charset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-charset" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported IANA charset registry May 2007. If charset is specified, its value is a preferred MIME name from the IANA charset registry of May 2007, or the encoding name when none is preferred. No ontology of that registry is imported. The leaf has no closure document."@en ;
+    rdfs:label "charset registry"@en .
+
+xmlss:EventB-title-nonempty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-title" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality non-empty title literal. An alternative instruction's title is a non-empty literal. The leaf has no addressed term and no class with this clause number, so there is no closure document. Presence of the title stays the title-quality row. The emptiness test is not a phase."@en ;
+    rdfs:label "non-empty title"@en .
+
+xmlss:EventB-front-and-back a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "A" ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The introduction is non-normative and adds no class. Appendix A records the bibliographic entries and adds no construct. Appendix B is non-normative history. None of these leaves has an addressed term or a class with that clause number, so none has a closure document."@en ;
+    rdfs:label "introduction, references, and history"@en .
