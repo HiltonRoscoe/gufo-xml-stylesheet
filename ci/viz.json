@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xml-stylesheet",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "association": "association.ttl"
+  }
+}
